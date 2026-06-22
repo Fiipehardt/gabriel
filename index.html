@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Míssão Secreta: Convite do Rodrigo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- CRT Screen Filter Effects -->
+  <div class="crt-overlay"></div>
+
+  <!-- Ambient Particle Background -->
+  <canvas id="particle-canvas"></canvas>
+
+  <audio id="bg-music" src="background_music.mp3" loop></audio>
+  <!-- Jarvis Holographic Screen Scanner -->
+  <div class="global-scanner-overlay" id="global-scanner-overlay">
+    <div class="scanner-grid"></div>
+    <div class="jarvis-laser"></div>
+    <div class="scanner-hud top-left">JARVIS_OS // VERIFY_MODE</div>
+    <div class="scanner-hud top-right">CORE_CLOCK // 4.8GHZ</div>
+    <div class="scanner-hud bottom-left">ALVO // <span id="hud-target-name">AGENTE</span></div>
+    <div class="scanner-hud bottom-right">SEC_DECRYPT // <span id="hud-decrypt-percent">00%</span></div>
+
+    <div class="jarvis-telemetry-left">
+      <span class="telemetry-bar"></span>
+      <span class="telemetry-bar"></span>
+      <span class="telemetry-bar"></span>
+      <span class="telemetry-bar"></span>
+    </div>
+    <div class="jarvis-telemetry-right">
+      <span class="telemetry-bar"></span>
+      <span class="telemetry-bar"></span>
+      <span class="telemetry-bar"></span>
+      <span class="telemetry-bar"></span>
+    </div>
+  </div>
+
+  <!-- Main Terminal Interface -->
+  <div class="terminal-frame">
+    <!-- Top HUD Header -->
+    <div class="terminal-header">
+      <div class="terminal-title">RODRIGO_OS v2.0.26 // AGENT_PORTAL</div>
+      <div class="terminal-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot blink"></span>
+      </div>
+    </div>
+
+    <!-- Screen Area (Dynamic Content) -->
+    <div class="terminal-content" id="terminal-content">
+      
+      <!-- SCREEN 0: GATEKEEPER / ACCESS GATE -->
+      <section class="screen" id="screen-gate">
+        <h1 class="cyber-title" style="color: var(--danger-neon); text-shadow: 0 0 10px rgba(255, 0, 85, 0.5);"><span style="color: var(--danger-neon); text-shadow: 0 0 10px rgba(255, 0, 85, 0.4);">ACESSO BLOQUEADO</span></h1>
+        <p class="terminal-text" style="color: #fecdd3; border: 1px solid var(--danger-neon); padding: 20px; background: rgba(255, 0, 85, 0.05); border-radius: 6px; font-family: var(--font-mono); font-size: 0.9rem; max-width: 440px;">
+          [CONEXÃO NÃO AUTORIZADA]<br><br>
+          A chave de acesso da missão está ausente ou é inválida.<br><br>
+          Este convite é exclusivo. Por favor, utilize o link personalizado que foi enviado a você.
+        </p>
+      </section>
+
+      <!-- SCREEN 1: WELCOME BRIEFING -->
+      <section class="screen" id="screen-welcome">
+        <h1 class="cyber-title">Olá, <span id="guest-name-welcome" class="neon-glow-text">Agente</span>.</h1>
+        <p class="terminal-text">
+          Você foi selecionado para participar de um evento muito exclusivo.<br><br>
+          Apenas poucas pessoas foram selecionadas para receber este link.<br><br>
+          Mas antes, precisamos verificar uma coisa...
+        </p>
+        <button class="cyber-btn" id="btn-accept-mission">🎮 ACEITAR MISSÃO</button>
+      </section>
+
+      <!-- SCREEN 2: TARGET IDENTIFICATION (RODRIGO AVATAR) -->
+      <section class="screen" id="screen-avatar">
+        <h2 class="trivia-progress">ALVO PRINCIPAL</h2>
+        <h1 class="cyber-title" style="font-size: 1.8rem;">MISSÃO: VOCÊ CONHECE O RODRIGO?</h1>
+        <p class="terminal-text" style="font-size: 0.95rem; margin-bottom: 10px;">
+          "Se você recebeu esse link, significa que talvez tenha sido escolhido para uma missão especial..."
+        </p>
+        
+        <!-- Gamer Avatar with laser scan overlay -->
+        <div class="avatar-container">
+          <div class="avatar-scanner"></div>
+          <img src="rodrigo_avatar.png" alt="Rodrigo Avatar" class="avatar-img">
+        </div>
+
+        <button class="cyber-btn" id="btn-start-trivia">COMEÇAR</button>
+      </section>
+
+      <!-- SCREEN 3: TRIVIA QUESTION 1 -->
+      <section class="screen" id="screen-q1">
+        <div class="trivia-progress">PERGUNTA 1 DE 3</div>
+        <div class="trivia-question" id="q1-title">Qual é o nick que o Rodrigo usa nos jogos?</div>
+        <div class="options-grid" id="q1-options">
+          <!-- Options injected dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- SCREEN 4: TRIVIA QUESTION 2 -->
+      <section class="screen" id="screen-q2">
+        <div class="trivia-progress">PERGUNTA 2 DE 3</div>
+        <div class="trivia-question" id="q2-title">Qual jogo o Rodrigo mais gosta atualmente?</div>
+        <div class="options-grid" id="q2-options">
+          <!-- Options injected dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- SCREEN 5: TRIVIA QUESTION 3 -->
+      <section class="screen" id="screen-q3">
+        <div class="trivia-progress">PERGUNTA 3 DE 3</div>
+        <div class="trivia-question" id="q3-title">Você está preparado para sobreviver a uma noite inteira de resenha?</div>
+        <div class="options-grid" id="q3-options">
+          <!-- Options injected dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- SCREEN 6: DECRYPTION LOGS & RADAR -->
+      <section class="screen" id="screen-scanner">
+        <h1 class="cyber-title" style="font-size: 1.6rem; margin-bottom: 25px;"><span class="neon-glow-text">ANALISANDO CREDENCIAIS...</span></h1>
+        
+        <div class="terminal-logs-window" id="terminal-logs">
+          <!-- Logs printed line by line -->
+        </div>
+
+        <div class="access-granted-box" id="granted-box">
+          <div class="access-granted-text">🎉 ACESSO LIBERADO!</div>
+        </div>
+      </section>
+
+      <!-- SCREEN 7: FINAL DOSSIER (INVITATION DETAILS) -->
+      <section class="screen" id="screen-dossier">
+        <div class="dossier-wrapper">
+          <div style="text-align: center;">
+            <h1 class="cyber-title congrats-banner" style="font-size: 1.8rem; margin-bottom: 5px;">🎉 PARABÉNS!</h1>
+            <p class="terminal-text" style="margin: 0 auto 15px; font-size: 0.9rem;">
+              Você foi oficialmente convidado para o
+            </p>
+            <h2 class="posadao-title">ANIVERSÁRIO DO RODRIGO</h2>
+            <div class="posadao-badge">⚡ INCLUI POSADÃO (DORMIR NO LOCAL) ⚡</div>
+          </div>
+
+          <!-- Dossier Details -->
+          <div class="dossier-card">
+            <div class="dossier-card-title">
+              <span>📅 CRONOGRAMA</span>
+              <span style="font-size: 0.75rem; opacity: 0.7;">STATUS: CONFIRMADO</span>
+            </div>
+            <div class="dossier-grid">
+              <div class="dossier-item">
+                <span class="emoji">🗓️</span>
+                <div class="desc">
+                  <strong>Data:</strong> Sábado, 27 de Junho de 2026
+                </div>
+              </div>
+              <div class="dossier-item">
+                <span class="emoji">🕓</span>
+                <div class="desc">
+                  <strong>Horário:</strong> 16h00
+                </div>
+              </div>
+              <div class="dossier-item" style="grid-column: 1 / -1; margin-top: 5px; border-top: 1px dashed rgba(0, 255, 102, 0.15); padding-top: 10px;">
+                <span class="emoji">📍</span>
+                <div class="desc">
+                  <strong>Endereço:</strong> Travessa Papa João Paulo 1º, Nº 55 - Pirahy
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="dossier-card">
+            <div class="dossier-card-title">
+              <span>🎮 ATIVIDADES DA MISSÃO</span>
+            </div>
+            <div class="dossier-grid" id="dossier-activities-grid">
+              <!-- Injected by config -->
+            </div>
+          </div>
+
+          <div class="dossier-card">
+            <div class="dossier-card-title">
+              <span>🎒 EQUIPAMENTO DE SOBREVIVÊNCIA</span>
+            </div>
+            <div class="dossier-grid" id="dossier-backpack-grid">
+              <!-- Injected by config -->
+            </div>
+          </div>
+
+          <div class="dossier-footer">
+            <div class="footer-info" id="footer-info-rsvp">
+              ⏰ Encerramento: Domingo, 28/06/2026 até às 11h30
+            </div>
+            
+            <button class="cyber-btn" id="btn-confirm-rsvp" style="width: 100%; max-width: 380px; box-shadow: 0 0 15px rgba(0,255,102,0.4);">
+              🟢 CONFIRMAR PRESENÇA
+            </button>
+            
+            <button class="cyber-btn small" id="btn-download-ticket" style="width: 100%; max-width: 380px; box-shadow: var(--shadow-neon);">
+              💾 SALVAR INGRESSO (IMAGEM)
+            </button>
+            
+            <!-- RSVP Confirmed Area (shown after click) -->
+            <div id="rsvp-confirmed-area" style="display: none; width: 100%; margin-top: 15px; border: 1px solid var(--neon-green); padding: 15px; background: rgba(0, 255, 102, 0.05); border-radius: 6px; text-align: center; box-shadow: var(--shadow-neon);">
+              <div style="color: var(--neon-green); font-weight: 800; font-size: 1.1rem; margin-bottom: 8px; text-shadow: 0 0 5px var(--neon-green);">🟢 PRESENÇA CONFIRMADA!</div>
+              <p class="terminal-text" style="font-size: 0.85rem; color: var(--text-primary); max-width: 100%; margin: 0;">
+                Boa, <span id="guest-name-success" style="color: var(--neon-green); font-weight: 800;">Agente</span>! O Rodrigo já foi avisado.<br>
+                Prepare-se para uma tarde de jogos, resenha e um posadão épico! 🎮🔥
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="particles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
